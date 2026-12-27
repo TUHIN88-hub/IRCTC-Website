@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Train Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('vande.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 40px;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1abc9c;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #1abc9c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    table {
+      margin-top: 20px;
+      width: 100%;
+      background: #fff;
+      color: #000;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background: #004b8d;
+      color: white;
+    }
+
+    .error {
+      color: red;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Search Trains Between Stations</h2>
+
+    <label for="source">Source Station Name:</label>
+    <input type="text" id="source" placeholder="e.g. Howrah Jn" />
+
+    <label for="destination">Destination Station Name:</label>
+    <input type="text" id="destination" placeholder="e.g. New Delhi" />
+
+    <button onclick="searchTrains()">🔍 Search</button>
+
+    <div id="result"></div>
+    <p id="errorMsg" class="error"></p>
+  </div>
+
+  <!-- 🚆 Embedded Local Train Data -->
+  <script>
+    const trainData = [
+      {
+        "train_no": "12301",
+        "train_name": "Rajdhani Express",
+        "arrival_time": "06:00",
+        "departure_time": "06:15",
+        "source_station_name": "Howrah Jn",
+        "destination_station_name": "New Delhi"
+      },
+      {
+        "train_no": "12815",
+        "train_name": "Nandan Kanan Express",
+        "arrival_time": "17:10",
+        "departure_time": "17:20",
+        "source_station_name": "Bhubaneswar",
+        "destination_station_name": "New Delhi"
+      },
+      {
+        "train_no": "12302",
+        "train_name": "Shatabdi Express",
+        "arrival_time": "08:30",
+        "departure_time": "08:45",
+        "source_station_name": "New Delhi",
+        "destination_station_name": "Kanpur Central"
+      }
+    ];
+  </script>
+
+  <!-- 🔍 Search Logic -->
+  <script>
+    function searchTrains() {
+      const sourceInput = document.getElementById('source').value.trim().toLowerCase();
+      const destInput = document.getElementById('destination').value.trim().toLowerCase();
+      const resultDiv = document.getElementById('result');
+      const errorMsg = document.getElementById('errorMsg');
+
+      resultDiv.innerHTML = '';
+      errorMsg.textContent = '';
+
+      if (!sourceInput || !destInput) {
+        errorMsg.textContent = '❗ Please enter both source and destination stations.';
+        return;
+      }
+
+      const results = trainData.filter(train =>
+        train.source_station_name.toLowerCase() === sourceInput &&
+        train.destination_station_name.toLowerCase() === destInput
+      );
+
+      if (results.length === 0) {
+        errorMsg.textContent = '❌ No trains found for this route.';
+        return;
+      }
+
+      let html = `<table><thead><tr>
+        <th>Train No</th><th>Name</th><th>Arrival</th><th>Departure</th><th>From</th><th>To</th>
+      </tr></thead><tbody>`;
+
+      results.forEach(train => {
+        html += `<tr>
+          <td>${train.train_no}</td>
+          <td>${train.train_name}</td>
+          <td>${train.arrival_time}</td>
+          <td>${train.departure_time}</td>
+          <td>${train.source_station_name}</td>
+          <td>${train.destination_station_name}</td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      resultDiv.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
